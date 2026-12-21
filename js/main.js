@@ -86,8 +86,9 @@
       else { v.setAttribute("src", v.getAttribute("data-src")); v.play().catch(function () {}); }
     });
   }
-  if (document.readyState === "complete") initVideos();
-  else window.addEventListener("load", initVideos);
+  /* Los scripts van con defer: el DOM ya está listo, no hace falta esperar al evento load
+     (que puede demorarse por las fuentes externas) para empezar a cargar los videos. */
+  initVideos();
 
   /* ---- Galería: botones anterior / siguiente ---------------------------- */
   var strip = $("#galeriaStrip");
