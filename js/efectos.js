@@ -2,7 +2,9 @@
    Todo es mejora progresiva: sin este archivo el sitio se ve completo. */
 (function () {
   "use strict";
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = false;
+  try { reduce = localStorage.getItem("candeal-motion") === "off"; } catch (err) { /* sin almacenamiento */ }
+  if (reduce) document.documentElement.setAttribute("data-motion", "off");
   function $(s, c) { return (c || document).querySelector(s); }
   function $all(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
   var vh = window.innerHeight;

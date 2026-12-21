@@ -8,10 +8,10 @@ Buscá y reemplazá estos textos en todos los archivos (en cualquier editor, "bu
 
 | Texto a buscar | Reemplazar por | Dónde está |
 |---|---|---|
-| WhatsApp de Candeal | `5492612382877` (+54 9 261 238-2877; confirmar con el titular) | `index.html`, `404.html` |
+| WhatsApp de RagsDigital | Ya configurado: `5492617551774` (+54 9 261 755-1774), con mensaje "Hola RagsDigital, quiero hacer mi proyecto" | `index.html`, `404.html` |
 | `__GA4_ID__` | ID de medición de Google Analytics 4 (`G-XXXXXXXXXX`) | `js/main.js` (primeras líneas) |
-| Titular legal | Completar nombre o raz?n social legal antes de publicar. | `aviso-legal.html`, `politica-de-privacidad.html` |
-| CUIT | Completar CUIT antes de publicar. | `aviso-legal.html`, `politica-de-privacidad.html` |
+| Titular legal | Hoy figura Candeal Panificación y Cafetería. Definir si debe figurar RagsDigital. | `aviso-legal.html`, `politica-de-privacidad.html` |
+| CUIT | Hoy figura "No informado". Completar antes de publicar. | `aviso-legal.html`, `politica-de-privacidad.html` |
 | `https://candeal.com.ar` | Tu dominio real, si es otro | `index.html`, páginas legales, `sitemap.xml`, `robots.txt` |
 
 Para comprobar que no quedó nada sin reemplazar, desde la carpeta del sitio:
@@ -19,7 +19,7 @@ Para comprobar que no quedó nada sin reemplazar, desde la carpeta del sitio:
     grep -rn "__[A-Z0-9_]*__" .
 
 Si `__GA4_ID__` queda sin reemplazar, el sitio funciona igual pero no mide visitas.
-El n?mero de WhatsApp fue tomado de la ficha p?blica encontrada para Candeal; confirmar que corresponda a esta sucursal antes de promover el sitio.
+Los enlaces de WhatsApp abren el número de RagsDigital con el mensaje prellenado; el mismo número figura en los datos estructurados (`telephone`).
 
 ## 2. Publicar con HTTPS forzado
 
@@ -75,7 +75,7 @@ Lo que se agregó, punto por punto:
 - Favicon, apple-touch-icon y manifest.
 - Texto alternativo en todas las imágenes, con ancho y alto declarados.
 - Imágenes en WebP y videos recomprimidos: de 29 MB a menos de 2 MB en total.
-- Carga rápida: sin GSAP ni Lenis, scripts con `defer`, imágenes y videos con carga diferida, videos que se pausan fuera de pantalla, sin video con ahorro de datos o movimiento reducido.
+- Carga rápida: sin GSAP ni Lenis, scripts con `defer`, imágenes y videos con carga diferida, videos que se pausan fuera de pantalla, sin video con ahorro de datos o con movimiento reducido activado desde el pie.
 - Diseño adaptable y probado en móvil (390 px) y escritorio (1440 px).
 - Página 404 personalizada. No hay enlaces rotos internos (verificado).
 - Un único llamado a la acción en todo el sitio: "Escribinos por WhatsApp" (barra superior, hero, contacto y botón flotante).
@@ -91,11 +91,13 @@ Lo que se agregó, punto por punto:
 - Galería con contador, barra de avance, arrastre con mouse y vista ampliada (teclado: flechas y Esc).
 - Preguntas frecuentes con datos estructurados FAQ para Google. Las respuestas sobre gluten y pedidos especiales remiten a WhatsApp: completalas si querés dar el dato exacto.
 - "Lo que más se nombra en las reseñas" sale de tu archivo de datos (temas de reseñas). Confirmá que sea correcto.
-- Todo el movimiento respeta "reducir movimiento" del sistema y los videos no se cargan con ahorro de datos.
+- El movimiento y los videos están activos por defecto, aunque el sistema operativo tenga "reducir movimiento" activado. El pie incluye el interruptor "Reducir animaciones" que los desactiva y recuerda la elección (`localStorage`, clave `candeal-motion`). Los videos no se cargan con ahorro de datos.
+- Pie: "© RagsDigital. Todos los derechos reservados." con enlace a https://rags-digital.vercel.app/ y el crédito de desarrollo. Los enlaces de WhatsApp usan el número de RagsDigital (+54 9 261 755-1774).
 
 ## 6. Pendientes que dependen de vos
 
 - Revisión de los textos legales por un abogado o contador antes de publicar. Son una base, no asesoramiento legal.
+- Las páginas legales todavía nombran a Candeal Panificación y Cafetería como titular y "No informado" como CUIT; confirmar si el titular debe ser RagsDigital y completar el CUIT. El correo visible sigue siendo hola@candeal.com.ar.
 - Reemplazar las imágenes por fotos reales del local cuando las tengas. Las actuales parecen generadas con IA y las páginas legales las declaran como ilustrativas.
 - Si querés evitar que Google reciba la IP de los visitantes, descargá las fuentes Figtree y Fraunces y servilas desde `/fonts`. Hoy se cargan desde Google Fonts y está declarado en la política de privacidad.
 - Las afirmaciones del texto ("masa madre", "fermentó toda la noche", etc.) son las del original: confirmá que sean ciertas.

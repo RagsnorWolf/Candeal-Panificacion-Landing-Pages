@@ -8,7 +8,11 @@
   var CONSENT_KEY = "candeal-consent-v1"; // clave donde se guarda la elección de cookies
   var CONSENT_DAYS = 365;                 // a los 12 meses se vuelve a preguntar
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Movimiento: activo por defecto; el interruptor del pie guarda la preferencia. */
+  var MOTION_KEY = "candeal-motion";
+  var motionOff = false;
+  try { motionOff = localStorage.getItem(MOTION_KEY) === "off"; } catch (err) { /* sin almacenamiento */ }
+  if (motionOff) document.documentElement.setAttribute("data-motion", "off");
   var conn = navigator.connection || {};
   var saveData = conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || "");
 
@@ -61,7 +65,7 @@
   /* ---- Videos: carga diferida, pausa fuera de pantalla ------------------ */
   function initVideos() {
     var videos = $all("video[data-src]");
-    if (!videos.length || reduceMotion || saveData) return; // queda el póster
+    if (!videos.length || motionOff || saveData) return; // queda el póster
     var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var v = entry.target;
@@ -91,7 +95,18 @@
     btn.addEventListener("click", function () {
       if (!strip) return;
       var dir = btn.getAttribute("data-gallery") === "next" ? 1 : -1;
-      strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: reduceMotion ? "auto" : "smooth" });
+      strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: motionOff ? "auto" : "smooth" });
+    });
+  });
+
+  /* ---- Interruptor de movimiento (pie) ---------------------------------- */
+  $all("[data-motion-toggle]").forEach(function (btn) {
+    btn.setAttribute("aria-checked", String(motionOff));
+    btn.addEventListener("click", function () {
+      var next = motionOff ? "on" : "off";
+      try { localStorage.setItem(MOTION_KEY, next); } catch (err) { /* sin almacenamiento */ }
+      document.documentElement.setAttribute("data-motion", next === "off" ? "off" : "on");
+      location.reload();
     });
   });
 
@@ -130,7 +145,6 @@
   document.addEventListener("click", function (e) {
     var el = e.target.closest("[data-track='whatsapp']");
     if (!el) return;
-    if (el.getAttribute("href").indexOf("__WHATSAPP__") !== -1) console.warn("Candeal: falta reemplazar __WHATSAPP__ por el número real.");
     if (window.gtag && gaLoaded) window.gtag("event", "whatsapp_click", { place: el.getAttribute("data-place") || "" });
   });
 
